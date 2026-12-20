@@ -1,0 +1,25 @@
+rules_version = '2';
+// Сейчас игра не использует Firestore (мультиплеер идёт через PeerJS),
+// поэтому всё закрыто. Открывайте доступ точечно, когда добавите сохранения/рейтинги.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Пример на будущее: профиль читает и пишет только его владелец
+    // match /players/{uid} {
+    //   allow read, write: if request.auth != null && request.auth.uid == uid;
+    // }
+
+    // Пример: общий рейтинг — читать всем, писать только свою запись с валидацией
+    // match /leaderboard/{uid} {
+    //   allow read: if true;
+    //   allow write: if request.auth != null && request.auth.uid == uid
+    //     && request.resource.data.score is int
+    //     && request.resource.data.score >= 0
+    //     && request.resource.data.score < 1000000000;
+    // }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
