@@ -8,16 +8,69 @@
         "$slot": {
           ".write": "auth != null && $room.matches(/^(w[1-5]|pk)-[1-5]$/) && $slot.matches(/^s[1-5]$/) && ((!newData.exists() && data.child('uid').val() == auth.uid) || (newData.child('uid').val() == auth.uid && (!data.exists() || data.child('uid').val() == auth.uid || data.child('at').val() < now - 45000)))",
           ".validate": "newData.hasChildren(['uid','name','at','sid']) && newData.child('at').val() >= now - 15000 && newData.child('at').val() <= now + 1000",
-          "uid": { ".validate": "newData.val() == auth.uid" },
-          "name": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 24" },
-          "sid": { ".validate": "newData.isString() && newData.val().matches(/^[a-zA-Z0-9_-]{10,40}$/)" },
-          "at": { ".validate": "newData.isNumber()" },
-          "state": { ".validate": "newData.isString() && newData.val().length <= 850" },
-          "packets": {
-            ".validate": "newData.hasChildren()", 
-            "$id": { ".validate": "$id.matches(/^(e[0-9]|p[1-5])$/) && newData.isString() && newData.val().length <= 16384" }
+          "uid": {
+            ".validate": "newData.val() == auth.uid"
           },
-          "$other": { ".validate": false }
+          "name": {
+            ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 24"
+          },
+          "sid": {
+            ".validate": "newData.isString() && newData.val().matches(/^[a-zA-Z0-9_-]{10,40}$/)"
+          },
+          "at": {
+            ".validate": "newData.isNumber()"
+          },
+          "state": {
+            ".validate": "newData.isString() && newData.val().length <= 850"
+          },
+          "packets": {
+            ".validate": "newData.hasChildren()",
+            "$id": {
+              ".validate": "$id.matches(/^(e[0-9]|p[1-5])$/) && newData.isString() && newData.val().length <= 16384"
+            }
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
+    },
+    "snow2027": {
+      "$room": {
+        ".read": "auth != null && $room.matches(/^r[1-5]$/)",
+        "$slot": {
+          ".write": "auth != null && $room.matches(/^r[1-5]$/) && $slot.matches(/^s[1-4]$/) && ((!newData.exists() && data.child('uid').val() == auth.uid) || (newData.child('uid').val() == auth.uid && (!data.exists() || data.child('uid').val() == auth.uid || data.child('at').val() < now - 45000)))",
+          ".validate": "newData.hasChildren(['uid','name','at','sid','since','state']) && newData.child('at').val() >= now - 15000 && newData.child('at').val() <= now + 1000",
+          "uid": {
+            ".validate": "newData.val() == auth.uid"
+          },
+          "name": {
+            ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 24"
+          },
+          "sid": {
+            ".validate": "newData.isString() && newData.val().matches(/^[a-zA-Z0-9_-]{10,40}$/)"
+          },
+          "at": {
+            ".validate": "newData.isNumber()"
+          },
+          "state": {
+            ".validate": "newData.isString() && newData.val().length <= 275"
+          },
+          "packets": {
+            ".validate": "newData.hasChildren()",
+            "$id": {
+              ".validate": "$id.matches(/^e[0-9]$/) && newData.isString() && newData.val().length <= 600"
+            }
+          },
+          "$other": {
+            ".validate": false
+          },
+          "since": {
+            ".validate": "newData.isNumber() && newData.val() <= now + 1000 && ((!data.exists() || data.parent().child('sid').val() != newData.parent().child('sid').val()) ? newData.val() >= now - 15000 : newData.val() == data.val())"
+          },
+          "world": {
+            ".validate": "newData.isString() && newData.val().length <= 4500"
+          }
         }
       }
     }
