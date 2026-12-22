@@ -73,6 +73,15 @@
           }
         }
       }
+    },
+    "placeRatings": {
+      "$place": {
+        ".read": "auth != null && $place.matches(/^(snow|pk|valley|nubs|trial[0-4]|g[a-z0-9]{4,12})$/)",
+        "$uid": {
+          ".write": "auth != null && auth.uid == $uid && newData.exists() && $place.matches(/^(snow|pk|valley|nubs|trial[0-4]|g[a-z0-9]{4,12})$/)",
+          ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 5 && newData.val() % 1 == 0"
+        }
+      }
     }
   }
 }
